@@ -1,0 +1,118 @@
+# Float Island — Default Configuration
+#
+# This file defines the default settings for the application.
+# User overrides will be loaded from ~/.config/float-island/config.toml
+# (not implemented in this phase).
+
+# ─── General ──────────────────────────────────────────────────────────────────
+
+[general]
+# Log level: "error", "warn", "info", "debug", "trace"
+log_level = "info"
+
+# ─── Appearance ───────────────────────────────────────────────────────────────
+
+[appearance]
+# Island width in logical pixels (compact state).
+width = 220
+
+# Island height in logical pixels (compact state).
+height = 36
+
+# Corner radius in logical pixels.
+corner_radius = 18
+
+# Background color (RGBA, 0.0–1.0).
+background_color = [0.1, 0.1, 0.1, 0.85]
+
+# Text color (RGBA, 0.0–1.0).
+text_color = [1.0, 1.0, 1.0, 1.0]
+
+# Accent color (RGBA, 0.0–1.0).
+accent_color = [0.4, 0.6, 1.0, 1.0]
+
+# Top margin from the screen edge in logical pixels.
+margin_top = 8
+
+# ─── Animation ────────────────────────────────────────────────────────────────
+
+[animation]
+# Enable animations globally.
+enabled = true
+
+# Default animation duration in milliseconds.
+duration_ms = 300
+
+# Default easing curve: "ease_in_out", "ease_in", "ease_out", "linear", "spring"
+default_easing = "ease_in_out"
+
+# Spring physics parameters (used when easing = "spring").
+[animation.spring]
+stiffness = 200.0
+damping = 20.0
+mass = 1.0
+
+# ─── Blur ─────────────────────────────────────────────────────────────────────
+
+[blur]
+# Enable blur effect.
+enabled = true
+
+# Blur strategy: "auto", "compositor", "gpu", "acrylic", "none"
+# "auto" selects the best available strategy at runtime.
+strategy = "auto"
+
+# Blur radius in pixels (used by GPU and acrylic strategies).
+radius = 20
+
+# Acrylic-specific settings.
+[blur.acrylic]
+# Noise texture opacity (0.0–1.0).
+noise_opacity = 0.02
+
+# Tint color (RGBA, 0.0–1.0).
+tint_color = [0.1, 0.1, 0.1, 0.6]
+
+# ─── Performance ──────────────────────────────────────────────────────────────
+
+[performance]
+# Target frame rate (0 = match display refresh rate).
+target_fps = 0
+
+# Preferred GPU power preference: "low_power", "high_performance"
+gpu_power_preference = "low_power"
+
+# Reduce rendering when the island is idle (not animating or updating).
+idle_inhibit = true
+
+# ─── Modules ──────────────────────────────────────────────────────────────────
+
+[modules]
+# Enable or disable individual feature modules.
+
+[modules.brightness]
+enabled = true
+
+[modules.music]
+enabled = true
+
+[modules.notifications]
+enabled = true
+# Maximum number of queued notifications.
+max_queue = 5
+
+[modules.volume]
+enabled = true
+
+# ─── Platform ─────────────────────────────────────────────────────────────────
+
+[platform]
+# Preferred backend: "auto", "wayland", "x11"
+# "auto" selects based on the current session type.
+backend = "auto"
+
+# Preferred monitor: "primary", or a monitor name/connector (e.g., "DP-1").
+monitor = "primary"
+
+# Layer shell layer: "overlay", "top"
+layer = "overlay"
